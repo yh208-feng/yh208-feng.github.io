@@ -1,0 +1,220 @@
+// ============================================================
+//  内容数据 — 集中管理（全中文，除导航栏辅助英文与工具名）
+// ============================================================
+
+export const profile = {
+  brand: 'MRA.',
+  name: 'Yu Xinzhong',
+  nameZh: '余新仲',
+  rolesZh: '建模师 · 绑骨师',
+  rolesEn: 'Character Artist · Rigger',
+  heroLine1: '数字角色',
+  heroLine2: '因形而立',
+  heroStatement:
+    '从拓扑到骨骼，从造型到绑定 —— 我让数字角色拥有可以呼吸、可以表达的身体。',
+  email: 'yxz990991234@outlook.com',
+  phone: '+86 132 6855 4793',
+  phonePlain: '132 6855 4793',
+  location: '广州 · Guangzhou, CN',
+  availability: '接受 2026 Q1 合作邀约',
+  // 个人档案卡片的基础资料（按用户参考图格式新增）
+  bio: [],
+  facts: {
+    gender: '男',
+    birth: '2006.05.28',
+    age: '20',
+    weight: '135',
+    height: '177',
+    ethnicity: '汉',
+  },
+  socials: [
+    { label: 'ArtStation', handle: '/yuxinzhong', href: '#' },
+    { label: 'QQ', handle: '3234634146', href: '#' },
+    { label: '微信', handle: 'yxz9620nk', href: '#' },
+  ],
+  // 个人简历 01 部分底部：教育经历 + 在校经历（来自参考图）
+  education: [
+    {
+      school: '广东工程职业技术学院',
+      major: '虚拟现实技术应用 | 专科',
+      period: '2024.09 – 2027.09',
+    },
+  ],
+  awards: [
+    '广东省职业院校学生专业技能大赛数字化产品设计与开发赛项 · 广东省二等奖',
+    '广东工程职业技术学院艺术设计学院中国国际大学生创新大赛（2026）· 院赛二等奖',
+  ],
+};
+
+// 社交媒体与联系方式链接
+export const socials = profile.socials;
+
+// 个人数据（按需求：去除8年经验/商业项目资料；行业工具精通改为 7）
+export const stats = [
+  { value: 60, suffix: '+', label: '可交付角色' },
+  { value: 120, suffix: '+', label: '角色绑定制作' },
+  { value: 7, suffix: '', label: '行业工具精通' },
+  { value: 40, suffix: '%+', label: '绑定效率提升' },
+];
+
+// 精选项目（字段与 Projects.jsx 完全对齐；去商业/去动画表演表述）
+export const projects = [
+  {
+    id: 'p01',
+    title: '霜刃 · 写实战士',
+    type: '写实游戏角色 · AAA 级',
+    role: '高模雕刻 / 拓扑重建 / 材质表现',
+    client: '独立合作项目',
+    tags: ['数字雕刻', '角色建模', 'PBR 材质', '写实风格'],
+    summary:
+      '基于影视级 PBR 流程的写实战士角色，含 8K 贴图、XGen 毛发与完整装备。专注肌肉解剖与皮肤质感层次，在虚幻引擎中表现真实可信。',
+    cover: '/project-1.jpg',
+    // 视频：使用封面图作为预览海报；点击时在简介下方弹出的视频播放区
+    video: { poster: '/project-1.jpg', src: '' },
+  },
+  {
+    id: 'p02',
+    title: '渊兽 · 幻想生物',
+    type: '原创生物设计 · 实时渲染',
+    role: '生物设计 / 雕刻 / 鳞片材质',
+    client: '原创项目',
+    tags: ['幻想生物', '数字雕刻', '材质绘制', '实时渲染'],
+    summary:
+      '原创幻想生物，从骨骼推演到表皮纹理一气呵成。鳞片与软骨的层级材质在虚幻引擎中实时呈现，强调生物生理可信度与动态张力。',
+    cover: '/project-2.jpg',
+    video: { poster: '/project-2.jpg', src: '' },
+  },
+  {
+    id: 'p03',
+    title: '跃 · 风格化角色造型',
+    type: '风格化角色 · 绑定交付',
+    role: '造型优化 / 身体与面部绑定',
+    client: '原创项目',
+    tags: ['风格化', '姿态设计', '身体绑定', '面部绑定'],
+    summary:
+      '风格化角色的造型与绑定交付，完整体现从概念适配到骨架落地的流程。关注姿态剪影与轮廓呼吸，让角色在镜头里更有张力。',
+    cover: '/project-3.jpg',
+    video: { poster: '/project-3.jpg', src: '' },
+  },
+  {
+    id: 'p04',
+    title: '骨架系统 · 绑定工具集',
+    type: '团队工具 · 模块化绑定',
+    role: '架构设计 / 工具开发 / 规范文档',
+    client: '内部团队资产',
+    tags: ['身体绑定', '面部绑定', '脚本工具', '流程开发'],
+    summary:
+      '面向团队的模块化绑定系统，含自动骨架生成、面部 Blendshape 与可视化控制器 UI。将单角色绑定周期缩短 40%，并显著降低新人上手成本。',
+    cover: '/project-4.jpg',
+    video: { poster: '/project-4.jpg', src: '' },
+  },
+  {
+    id: 'p05',
+    title: '清影 · 东方少女',
+    type: 'PV 用 · 影视级角色',
+    role: '建模 / 面部绑定 / 表情驱动',
+    client: '原创项目',
+    tags: ['东方风格', '面部绑定', '表情系统', '影视级'],
+    summary:
+      '东方少女影视级角色，细腻还原皮肤次表面散射与发丝表现。面部系统支持 200+ Blendshape，可输出细腻的微表情与情绪变化。',
+    cover: '/project-5.jpg',
+    video: { poster: '/project-5.jpg', src: '' },
+  },
+  {
+    id: 'p06',
+    title: '赤鳞 · 机甲战士',
+    type: '硬表面建模 · 游戏角色',
+    role: '硬表面建模 / 材质 / 拆分装配',
+    client: '原创项目',
+    tags: ['硬表面', '机甲', '装配拆分', '科幻风格'],
+    summary:
+      '全硬表面机甲战士角色，结构严谨、零件可独立拆分装配。支持 5 层 LOD，兼顾画面表现与实时运行性能。',
+    cover: '/project-6.jpg',
+    video: { poster: '/project-6.jpg', src: '' },
+  },
+];
+
+// 个人优势 / 核心能力（字段与 Advantages.jsx 对齐）
+export const advantages = [
+  {
+    title: '角色建模',
+    desc: '从概念设计到高模雕刻，兼顾拓扑干净度与最终画面表现，让角色经得起任何镜头的考验。',
+    glyph: 'topology',
+    metric: '60+ 可交付角色',
+    points: [
+      '写实人体解剖与比例把控',
+      '风格化角色造型语言把握',
+      '生物与怪物结构推演',
+      '拓扑重建与 UV 布局优化',
+    ],
+  },
+  {
+    title: '骨骼绑定',
+    desc: '高性能身体与面部系统，兼顾表现力与制作效率，同时保证可维护可迭代。',
+    glyph: 'bone',
+    metric: '120+ 完整绑定交付',
+    points: [
+      '人体四足与生物多足骨架',
+      '面部 200+ Blendshape 表情',
+      '皮肤权重与肌肉模拟',
+      '清晰直观的控制器 UI',
+    ],
+  },
+  {
+    title: '流程与工具',
+    desc: '用脚本、规范与自动化把效率沉淀成团队资产，把重复劳动交给机器。',
+    glyph: 'spark',
+    metric: '绑定提效 40%+',
+    points: [
+      'MEL / JS 自动化脚本',
+      '模块化绑定框架开发',
+      '引擎对接与资产标准',
+      '团队制作规范与文档',
+    ],
+  },
+];
+
+// 工具栈（按用户要求删除：Houdini / Substance 3D / Mari / Marvelous Designer / Python / After Effects）
+export const toolstack = [
+  'Maya',
+  'ZBrush',
+  'Blender',
+  'Unreal Engine',
+  'Photoshop',
+];
+
+// 区段 meta — 用于横向导航（id 与各 section 完全一致）
+// 按用户需求：导航项只剩 3 个 —— 首页 / 作品合集 / 个人简历
+export const sections = [
+  { id: 'top', label: '首页', en: 'Home', title: '首屏' },
+  { id: 'work', label: '作品合集', en: 'Works', title: '精选项目' },
+  { id: 'about', label: '个人简历', en: 'Resume', title: '个人简历' },
+];
+
+// 个人简历底部的两个简化能力模块（按用户要求移除动画表演）
+export const resumeSkills = [
+  {
+    id: 'sk-model',
+    title: '角色建模',
+    subtitle: 'Character Modeling',
+    summary: '从概念设计到高模雕刻，兼顾拓扑干净度与最终画面表现。',
+    points: [
+      '写实人体解剖与比例把控',
+      '风格化角色造型语言',
+      '生物与怪物结构推演',
+      '拓扑重建与 UV 布局优化',
+    ],
+  },
+  {
+    id: 'sk-rig',
+    title: '骨骼绑定',
+    subtitle: 'Rigging',
+    summary: '高性能身体与面部系统，兼顾表现力与制作效率，可迭代可维护。',
+    points: [
+      '人体 / 四足 / 多足生物骨架',
+      '面部 200+ Blendshape 表情',
+      '皮肤权重与肌肉模拟',
+      '直观的控制器 UI',
+    ],
+  },
+];
