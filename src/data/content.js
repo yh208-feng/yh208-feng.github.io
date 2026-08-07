@@ -74,15 +74,15 @@ export const projects = [
   },
   {
     id: 'p02',
-    title: '渊兽 · 幻想生物',
-    type: '原创生物设计 · 实时渲染',
-    role: '生物设计 / 雕刻 / 鳞片材质',
+    title: '狐望蝶',
+    type: '卡通风格角色 · 实时渲染',
+    role: '角色造型 / 卡通材质表现 / 灯光渲染',
     client: '原创项目',
-    tags: ['幻想生物', '数字雕刻', '材质绘制', '实时渲染'],
+    tags: ['卡通风格', '角色建模', '材质绘制', '实时渲染'],
     summary:
-      '原创幻想生物，从骨骼推演到表皮纹理一气呵成。鳞片与软骨的层级材质在虚幻引擎中实时呈现，强调生物生理可信度与动态张力。',
-    cover: '/project-2.jpg',
-    video: { poster: '/project-2.jpg', src: '' },
+      '卡通风格森林狐狸双角色场景，以柔和次表面散射与青蓝童话色调营造治愈氛围。完整覆盖角色高模、拓扑、UV、卡通材质与虚幻引擎实时灯光渲染，突出角色眼神情感与萤火粒子的夜晚氛围感。',
+    cover: '/fox-forget-butterfly.jpg',
+    video: { poster: '/fox-forget-butterfly.jpg', src: '/huwangdie-showreel.mp4' },
   },
   {
     id: 'p03',
@@ -174,13 +174,13 @@ export const advantages = [
   },
 ];
 
-// 工具栈（按用户要求删除：Houdini / Substance 3D / Mari / Marvelous Designer / Python / After Effects）
+// 首页底部标签（按用户要求：卡通风格 / 角色建模 / 材质绘制 / 实时渲染）
+// 注：About 页面的工具栈也复用这一组（保持与首页一致）
 export const toolstack = [
-  'Maya',
-  'ZBrush',
-  'Blender',
-  'Unreal Engine',
-  'Photoshop',
+  '卡通风格',
+  '角色建模',
+  '材质绘制',
+  '实时渲染',
 ];
 
 // 区段 meta — 用于横向导航（id 与各 section 完全一致）
