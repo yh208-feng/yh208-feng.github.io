@@ -203,6 +203,29 @@ export default function About() {
             </div>
           </motion.section>
 
+          {/* 自我介绍：放在教育经历 + 在校经历下方、02 工具栈上方，即个人档案部分最下面 */}
+          {profile.bio?.length ? (
+            <motion.section
+              className="about__bio-section"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-80px' }}
+              transition={{ duration: 0.8, ease, delay: 0.3 }}
+            >
+              <div className="about__bio-section-inner">
+                <h4 className="about__profile-edu-title">自我介绍</h4>
+                <div className="about__bio-grid">
+                  {profile.bio.map((it) => (
+                    <div key={it.title} className="about__profile-edu-block about__bio-block">
+                      <h5 className="about__bio-subtitle">{it.title}</h5>
+                      <p className="about__bio-body">{it.body}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </motion.section>
+          ) : null}
+
           {/* ============================================================
               02 — 工具栈
               （按用户要求：除工具栈外其他全部删除）
@@ -229,7 +252,7 @@ export default function About() {
           </motion.section>
 
           {/* ============================================================
-              03 — 核心能力（简化版：仅 角色建模 / 骨骼绑定）
+              03 — 核心能力：骨骼绑定
               用户删除动画表演模块
               ============================================================ */}
           <motion.div
@@ -245,8 +268,8 @@ export default function About() {
               <span className="eyebrow">我负责的事</span>
             </div>
             <h3 className="about__skills-title">
-              从<span>建模</span>到<span>绑骨</span>，
-              把每一个角色做到经得起特写。
+              把每一个 <span>角色</span>
+              <br />都做成会被记住的 <span>故事</span>。
             </h3>
 
             <div className="about__skills-grid">

@@ -102,38 +102,27 @@ export default function Projects() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="projects__video-pop">
-              <div className="projects__video-pop-head">
-                {/* 切换作品时：标题 crossfade 淡入淡出，而不是整块重载 */}
-                <AnimatePresence initial={false} mode="wait">
-                  {activeProject && (
-                    <motion.div
-                      key={activeProject.id + '-head'}
-                      initial={{ opacity: 0, y: 8 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      exit={{ opacity: 0, y: -6 }}
-                      transition={{ duration: 0.35, ease }}
-                    >
-                      <span className="projects__video-k">
-                        正在播放 ·{' '}
-                        <span style={{ fontVariantNumeric: 'tabular-nums' }}>
-                          {activeIndex + 1} / {projects.length}
-                        </span>
-                      </span>
-                      <h3 className="projects__video-title">{activeProject.title}</h3>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-                <button
-                  type="button"
-                  className="projects__video-close"
-                  onClick={() => setActiveProject(null)}
-                  aria-label="关闭视频"
-                >
-                  ✕
-                </button>
+              {/* 顶部：mini 缩略图条：点击任一小图直接切到对应作品（不关闭视频，直接在弹层里切） */}
+              <div className="projects__video-thumbs" role="tablist" aria-label="作品切换缩略图列表">
+                {projects.map((p, i) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={activeIndex === i}
+                    className={
+                      'projects__video-thumbs-item' +
+                      (activeIndex === i ? ' is-active' : '')
+                    }
+                    onClick={() => setActiveProject(p)}
+                    title={p.title}
+                  >
+                    <img src={p.cover} alt={p.title} />
+                  </button>
+                ))}
               </div>
 
-              {/* 弹层内部：视频框 + 左右切换按钮（悬浮在两侧） */}
+              {/* 弹层内部：左文字介绍 + 右视频框 + 左右切换按钮（悬浮在两侧） */}
               <div className="projects__video-pop-stage">
                 {/* 左：上一个作品 */}
                 <button
@@ -144,6 +133,39 @@ export default function Projects() {
                 >
                   <span className="projects__video-nav-arrow" aria-hidden="true">‹</span>
                 </button>
+
+                {/* 左：文字介绍框架（与视频同步淡入淡出） */}
+                <AnimatePresence initial={false} mode="wait">
+                  {activeProject && (
+                    <motion.aside
+                      className="projects__video-info"
+                      key={activeProject.id + '-info'}
+                      initial={{ opacity: 0, x: -8 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      exit={{ opacity: 0, x: -6 }}
+                      transition={{ duration: 0.35, ease }}
+                    >
+                      <div className="projects__video-info-row">
+                        <span className="projects__video-info-k">项目类型</span>
+                        <span className="projects__video-info-v">{activeProject.type}</span>
+                      </div>
+                      <div className="projects__video-info-row">
+                        <span className="projects__video-info-k">我的职责</span>
+                        <span className="projects__video-info-v">{activeProject.role}</span>
+                      </div>
+                      <div className="projects__video-info-row">
+                        <span className="projects__video-info-k">项目来源</span>
+                        <span className="projects__video-info-v">{activeProject.client}</span>
+                      </div>
+                      <div className="projects__video-info-tags">
+                        {activeProject.tags.map((t) => (
+                          <span key={t}>{t}</span>
+                        ))}
+                      </div>
+                      <div className="projects__video-info-summary">{activeProject.summary}</div>
+                    </motion.aside>
+                  )}
+                </AnimatePresence>
 
                 <div className="projects__video-pop-box">
                   {/* 切换作品：视频区内部 crossfade，避免突兀的"黑屏闪一下" */}
@@ -187,35 +209,48 @@ export default function Projects() {
                   </AnimatePresence>
                 </div>
 
-                {/* 右：下一个作品 */}
-                <button
-                  type="button"
-                  className="projects__video-nav projects__video-nav--next"
-                  onClick={() => gotoNeighbor(+1)}
-                  aria-label="下一个作品"
-                >
-                  <span className="projects__video-nav-arrow" aria-hidden="true">›</span>
-                </button>
+                {/* 右：下一个作品 + 关闭按钮（上下排列） */}
+                <div className="projects__video-right-col">
+                  <button
+                    type="button"
+                    className="projects__video-nav projects__video-nav--next"
+                    onClick={() => gotoNeighbor(+1)}
+                    aria-label="下一个作品"
+                  >
+                    <span className="projects__video-nav-arrow" aria-hidden="true">›</span>
+                  </button>
+                  <button
+                    type="button"
+                    className="projects__video-close"
+                    onClick={() => setActiveProject(null)}
+                    aria-label="关闭视频"
+                  >
+                    ✕
+                  </button>
+                </div>
               </div>
 
-              {/* 底部：mini 缩略图条：点击任一小图直接切到对应作品（不关闭视频，直接在弹层里切） */}
-              <div className="projects__video-thumbs" role="tablist" aria-label="作品切换缩略图列表">
-                {projects.map((p, i) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={activeIndex === i}
-                    className={
-                      'projects__video-thumbs-item' +
-                      (activeIndex === i ? ' is-active' : '')
-                    }
-                    onClick={() => setActiveProject(p)}
-                    title={p.title}
-                  >
-                    <img src={p.cover} alt={p.title} />
-                  </button>
-                ))}
+              <div className="projects__video-pop-head">
+                {/* 切换作品时：标题 crossfade 淡入淡出，而不是整块重载 */}
+                <AnimatePresence initial={false} mode="wait">
+                  {activeProject && (
+                    <motion.div
+                      key={activeProject.id + '-head'}
+                      initial={{ opacity: 0, y: 8 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -6 }}
+                      transition={{ duration: 0.35, ease }}
+                    >
+                      <span className="projects__video-k">
+                        正在播放 ·{' '}
+                        <span style={{ fontVariantNumeric: 'tabular-nums' }}>
+                          {activeIndex + 1} / {projects.length}
+                        </span>
+                      </span>
+                      <h3 className="projects__video-title">{activeProject.title}</h3>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
               </div>
             </div>
           </motion.div>

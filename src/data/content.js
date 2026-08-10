@@ -6,8 +6,8 @@ export const profile = {
   brand: 'MRA.',
   name: 'Yu Xinzhong',
   nameZh: '余新仲',
-  rolesZh: '建模师 · 绑骨师',
-  rolesEn: 'Character Artist · Rigger',
+  rolesZh: '绑骨师',
+  rolesEn: 'Rigger',
   heroLine1: '数字角色',
   heroLine2: '因形而立',
   heroStatement:
@@ -18,7 +18,19 @@ export const profile = {
   location: '广州 · Guangzhou, CN',
   availability: '接受 2026 Q1 合作邀约',
   // 个人档案卡片的基础资料（按用户参考图格式新增）
-  bio: [],
+  // 自我介绍（个人档案最下方，分为两部分）
+  bio: [
+    {
+      title: '关于我',
+      body:
+        '你好，我是一名专注于 3D 角色骨骼绑定的绑骨师。从接触数字角色开始，我就对"让角色真正动起来、活起来"这件事有着强烈的兴趣——在保证骨架结构严谨、皮肤权重干净、控制器好用的前提下，尽可能为角色保留更多表演空间，是我一直追求的工作目标。',
+    },
+    {
+      title: '关于绑骨',
+      body:
+        '在工作中我习惯先理清需求再动手，重视与建模师、动画师之间的沟通衔接。无论是游戏实时角色还是影视级高模绑定，我都会在交付前完成完整的姿态自检与压力测试，确保拿到资产的下一位同事可以直接开工，减少反复沟通的成本。欢迎通过下方联系方式与我沟通合作。',
+    },
+  ],
   facts: {
     gender: '男',
     birth: '2006.05.28',
@@ -64,7 +76,7 @@ export const projects = [
     title: '墨·龙',
     type: '风格化角色 · 水墨题材',
     role: '角色造型 / 水墨材质表现 / 渲染',
-    client: '原创项目',
+    client: '模型教程来自互联网Kurtips老师',
     tags: ['风格化', '水墨题材', '角色建模', '材质绘制'],
     summary:
       '国风水墨题材的风格化龙角色，以写意笔触配合黑色墨韵层次，在保留传统水墨留白与晕染质感的同时完成完整建模与材质流程，兼具东方审美与实时渲染表现力。',
@@ -77,7 +89,7 @@ export const projects = [
     title: '狐望蝶',
     type: '卡通风格角色 · 实时渲染',
     role: '角色造型 / 卡通材质表现 / 灯光渲染',
-    client: '原创项目',
+    client: '模型教程来自互联网Kurtips老师',
     tags: ['卡通风格', '角色建模', '材质绘制', '实时渲染'],
     summary:
       '卡通风格森林狐狸双角色场景，以柔和次表面散射与青蓝童话色调营造治愈氛围。完整覆盖角色高模、拓扑、UV、卡通材质与虚幻引擎实时灯光渲染，突出角色眼神情感与萤火粒子的夜晚氛围感。',
@@ -179,7 +191,6 @@ export const advantages = [
 // 工具栈（首页底部跑马灯 + 个人简历 02 工具栈通用；大小写按用户指定）
 export const toolstack = [
   'Maya',
-  'ZBrush',
   'Blender',
   'Unreal Engine',
   'Photoshop',
@@ -193,20 +204,8 @@ export const sections = [
   { id: 'about', label: '个人简历', en: 'Resume', title: '个人简历' },
 ];
 
-// 个人简历底部的两个简化能力模块（按用户要求移除动画表演）
+// 个人简历底部的简化能力模块（按用户要求移除动画表演 + 移除角色建模）
 export const resumeSkills = [
-  {
-    id: 'sk-model',
-    title: '角色建模',
-    subtitle: 'Character Modeling',
-    summary: '从概念设计到高模雕刻，兼顾拓扑干净度与最终画面表现。',
-    points: [
-      '写实人体解剖与比例把控',
-      '风格化角色造型语言',
-      '生物与怪物结构推演',
-      '拓扑重建与 UV 布局优化',
-    ],
-  },
   {
     id: 'sk-rig',
     title: '骨骼绑定',

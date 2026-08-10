@@ -177,6 +177,68 @@
   width: 100%;
 }
 
+/* ===== 自我介绍模块：放在教育经历下方、工具栈上方 ===== */
+.about__bio-section {
+  margin-top: 40px;
+  margin-bottom: 0;
+  width: 100%;
+}
+.about__bio-section-inner {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 40px 48px 48px;
+  background:
+    linear-gradient(180deg, rgba(214, 228, 255, 0.42) 0%, rgba(190, 220, 255, 0.18) 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.about__bio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .about__bio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.about__bio-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.about__bio-subtitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: #0b1a3a;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.about__bio-subtitle::before {
+  content: '';
+  width: 3px;
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1f6feb 0%, #06b6d4 100%);
+}
+.about__bio-body {
+  margin: 0;
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #263557;
+  letter-spacing: 0.004em;
+}
+
 .about__edu-section-inner {
   /* 内层背景板：和 .about__tools-section-inner 完全一致的 padding / 圆角 / 边框 / 宽度拉伸 */
   width: 100%;
@@ -571,7 +633,7 @@ a.about__contact-item:hover .about__contact-v { color: #fff; }
 .btn--ghost:hover::before { opacity: 1; }
 
 /* ============================================================
-   简历底部：核心能力 3 模块（角色建模 / 骨骼绑定 / 动画表演）
+   简历底部：核心能力模块（骨骼绑定）
    ============================================================ */
 .about__skills {
   margin-top: 120px;

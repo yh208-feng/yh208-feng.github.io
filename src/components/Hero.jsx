@@ -36,22 +36,6 @@ export default function Hero() {
           <div className="hero__bg-vignette" />
         </div>
 
-        {/* 顶部信息栏 */}
-        <motion.div
-          className="hero__topbar"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 0.6 }}
-        >
-          <span className="hero__topbar-item">
-            <i className="hero__topbar-dot" /> 工作地点 · {profile.location}
-          </span>
-          <span className="hero__topbar-sep" />
-          <span className="hero__topbar-item hero__topbar-item--avail">
-            {profile.availability}
-          </span>
-        </motion.div>
-
         <div className="container hero__inner">
           <motion.div
             className="hero__content"
@@ -112,16 +96,8 @@ export default function Hero() {
           >
             <div className="hero__rail-item">
               <span className="hero__rail-k">专业方向</span>
-              <span className="hero__rail-v">建模 · 绑骨</span>
-            </div>
-            <div className="hero__rail-item">
-              <span className="hero__rail-k">所在城市</span>
-              <span className="hero__rail-v">广州</span>
-            </div>
-            <div className="hero__rail-item">
-              <span className="hero__rail-k">合作状态</span>
               <span className="hero__rail-v hero__rail-v--live">
-                <i /> 开放接单中
+                <i /> 3D模型绑骨
               </span>
             </div>
           </motion.aside>

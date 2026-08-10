@@ -204,12 +204,82 @@
   transform: rotate(90deg) scale(1.06);
   box-shadow: 0 6px 20px rgba(31, 111, 235, 0.4);
 }
-/* stage 相对容器：视频框居中 + 左右两个切换箭头悬浮 */
+/* stage 相对容器：左文字介绍 + 右视频框 + 左右切换箭头悬浮 */
 .projects__video-pop-stage {
   position: relative;
   display: flex;
-  align-items: center;
-  gap: 12px;
+  align-items: stretch;
+  gap: 14px;
+}
+/* ======== 视频左侧：文字介绍框架（与视频等高，超长可滚） ======== */
+.projects__video-info {
+  flex: 0 0 320px;
+  max-height: 560px;
+  overflow: auto;
+  border-radius: 14px;
+  padding: 18px 20px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(255, 255, 255, 0.72) 100%);
+  border: 1px solid rgba(31, 111, 235, 0.18);
+  backdrop-filter: blur(9px) saturate(1.1);
+  -webkit-backdrop-filter: blur(9px) saturate(1.1);
+  box-shadow: 0 10px 28px rgba(10, 30, 80, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.projects__video-info-row {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.projects__video-info-k {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--accent-deep);
+  opacity: 0.78;
+}
+.projects__video-info-v {
+  font-size: 14px;
+  line-height: 1.55;
+  color: #13203d;
+  font-weight: 500;
+}
+.projects__video-info-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding-top: 4px;
+  border-top: 1px dashed rgba(31, 111, 235, 0.22);
+  padding-top: 12px;
+}
+.projects__video-info-tags span {
+  padding: 4px 11px;
+  border-radius: 999px;
+  background: rgba(31, 111, 235, 0.09);
+  border: 1px solid rgba(31, 111, 235, 0.2);
+  color: #1f6feb;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+}
+.projects__video-info-summary {
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: #28385a;
+  padding-top: 2px;
+  border-top: 1px dashed rgba(31, 111, 235, 0.22);
+  padding-top: 12px;
+}
+/* 小屏：左右栏放不下就改成「上介绍、下视频」纵向布局 */
+@media (max-width: 1000px) {
+  .projects__video-pop-stage {
+    flex-direction: column;
+  }
+  .projects__video-info {
+    flex: 0 0 auto;
+    width: 100%;
+    max-height: 280px;
+  }
 }
 /* 左右切换箭头：悬浮在视频框两侧，鼠标悬停时亮起 */
 .projects__video-nav {
@@ -247,6 +317,21 @@
 }
 .projects__video-nav--prev .projects__video-nav-arrow { margin-right: 2px; }
 .projects__video-nav--next .projects__video-nav-arrow { margin-left: 2px; }
+/* 右列：下一个箭头 + 关闭按钮纵向排列（与左箭头同宽，视觉对齐） */
+.projects__video-right-col {
+  flex: 0 0 auto;
+  width: 42px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 0;
+}
+.projects__video-right-col .projects__video-close {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+}
 .projects__video-pop-box {
   position: relative;
   flex: 1 1 auto;

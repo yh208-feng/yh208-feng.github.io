@@ -31,7 +31,7 @@ export default function Advantages() {
             transition={{ duration: 0.8, ease }}
           >
             <h2 className="advantages__title">
-              从建模、绑骨到动画
+              从绑骨到动画
               <br />
               <span className="advantages__accent">全流程把关</span>的三件事。
             </h2>

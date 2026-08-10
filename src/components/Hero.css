@@ -262,6 +262,9 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  /* 微放大 + 微下移：锚点右上以免放大后向右溢出视口 */
+  transform: translateY(12px) scale(1.08);
+  transform-origin: top right;
 }
 
 .hero__rail-k {
