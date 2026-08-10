@@ -85,6 +85,10 @@ export default function Projects() {
             <p className="projects__desc">
               精选的 6 个代表作品，涵盖实时游戏角色、影视级数字人与短片角色绑定。
             </p>
+            {/* 首页“3D模型绑骨”同款胶囊提示：左侧小圆点 + 蓝色发光 + pulse 呼吸动画 */}
+            <div className="hero__rail-v hero__rail-v--live projects__live-hint">
+              <i /> 点击图片打开视频与介绍
+            </div>
           </div>
 
           {/* 点击作品图像后：在上面这列文字（描述）下面自然展开视频播放区
