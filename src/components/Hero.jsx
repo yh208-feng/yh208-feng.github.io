@@ -99,6 +99,9 @@ export default function Hero() {
               <span className="hero__rail-v hero__rail-v--live">
                 <i /> 3D模型绑骨
               </span>
+              <span className="hero__rail-v hero__rail-v--live">
+                <i /> 可立即到岗
+              </span>
             </div>
           </motion.aside>
         </div>
