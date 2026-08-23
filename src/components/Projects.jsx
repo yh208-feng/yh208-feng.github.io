@@ -43,6 +43,60 @@ export default function Projects() {
     }
   }, [activeProject]);
 
+  // 视频弹层打开时的全局键盘快捷键：
+  //  · 空格：播放/暂停当前视频（并阻止页面滚动）
+  //  · ← / →：切换上一个/下一个作品
+  //  · Esc：关闭视频弹层
+  useEffect(() => {
+    if (!activeProject) return;
+
+    const onKey = (e) => {
+      // 避免在输入框里打字时误触发
+      const target = e.target;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      if (e.code === 'Space' || e.key === ' ') {
+        e.preventDefault();
+        const v = videoRef.current;
+        if (!v) return;
+        if (!v.src && !v.currentSrc) return;
+        if (v.paused || v.ended) {
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+        return;
+      }
+
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        gotoNeighbor(-1);
+        return;
+      }
+
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        gotoNeighbor(1);
+        return;
+      }
+
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        setActiveProject(null);
+      }
+    };
+
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeProject, activeIndex]);
+
   return (
     <section className="section projects projects--galaxy" id="work">
       {/* 浅蓝渐变 + 星光粒子（粒子从底部向上缓慢浮动） */}
@@ -256,6 +310,23 @@ export default function Projects() {
                   )}
                 </AnimatePresence>
               </div>
+
+              {/* 最底行：快捷键提示（与整体蓝白毛玻璃风格统一） */}
+              <div className="projects__video-hints" aria-label="快捷键提示">
+                <div className="projects__video-hints-item">
+                  <kbd>空格</kbd>
+                  <span>播放 / 暂停</span>
+                </div>
+                <div className="projects__video-hints-item">
+                  <kbd>Esc</kbd>
+                  <span>退出</span>
+                </div>
+                <div className="projects__video-hints-item">
+                  <kbd>←</kbd>
+                  <kbd>→</kbd>
+                  <span>切换作品</span>
+                </div>
+              </div>
             </div>
           </motion.div>
 
@@ -336,14 +407,8 @@ function ProjectCard({ project, index, onCoverClick }) {
       </div>
 
       <div className="project__info">
-        {/* 标题在上、标签在下（位置互换） */}
+        {/* 只保留标题，删除图片下方标签 */}
         <h3 className="project__name">{project.title}</h3>
-        <div className="project__tags">
-          {project.tags.map((t) => (
-            <span key={t} className="project__tag">{t}</span>
-          ))}
-        </div>
-        {/* 其他解释文字全部删除：summary、foot、client、link */}
       </div>
     </motion.article>
   );

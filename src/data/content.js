@@ -98,27 +98,27 @@ export const projects = [
   },
   {
     id: 'p03',
-    title: '跃 · 风格化角色造型',
+    title: '跃',
     type: '风格化角色 · 绑定交付',
-    role: '造型优化 / 身体与面部绑定',
+    role: '造型优化 / 身体绑定',
     client: '原创项目',
-    tags: ['风格化', '姿态设计', '身体绑定', '面部绑定'],
+    tags: ['风格化', '姿态设计', '身体绑定'],
     summary:
       '风格化角色的造型与绑定交付，完整体现从概念适配到骨架落地的流程。关注姿态剪影与轮廓呼吸，让角色在镜头里更有张力。',
-    cover: '/project-3.jpg',
-    video: { poster: '/project-3.jpg', src: '' },
+    cover: '/jump-style-cover.png',
+    video: { poster: '/jump-style-cover.png', src: '/jump-style-showreel.mp4' },
   },
   {
     id: 'p04',
-    title: '骨架系统 · 绑定工具集',
-    type: '团队工具 · 模块化绑定',
-    role: '架构设计 / 工具开发 / 规范文档',
-    client: '内部团队资产',
-    tags: ['身体绑定', '面部绑定', '脚本工具', '流程开发'],
+    title: '古人•骨架系统',
+    type: '角色模型绑定',
+    role: '模型绑定/模型动画',
+    client: '模型来自互联网',
+    tags: ['身体绑定', '动画设计'],
     summary:
-      '面向团队的模块化绑定系统，含自动骨架生成、面部 Blendshape 与可视化控制器 UI。将单角色绑定周期缩短 40%，并显著降低新人上手成本。',
-    cover: '/project-4.jpg',
-    video: { poster: '/project-4.jpg', src: '' },
+      '完成古代人物角色骨骼绑定与动画制作。为古人角色搭建骨骼骨架，调节权重实现身体各部位自然运动；制作基础肢体动画，还原人物行走、姿态动作，让静态模型具备可动画的表演能力。',
+    cover: '/skeleton-tools-cover.png',
+    video: { poster: '/skeleton-tools-cover.png', src: '/skeleton-tools-showreel.mp4' },
   },
   {
     id: 'p05',
@@ -190,7 +190,6 @@ export const advantages = [
 // 注：About 页面的工具栈也复用这一组（保持与首页一致）
 // 工具栈（首页底部跑马灯 + 个人简历 02 工具栈通用；大小写按用户指定）
 export const toolstack = [
-  'Maya',
   'Blender',
   'Unreal Engine',
   'Photoshop',
