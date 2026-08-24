@@ -118,7 +118,7 @@ export const projects = [
     summary:
       '完成古代人物角色骨骼绑定与动画制作。为古人角色搭建骨骼骨架，调节权重实现身体各部位自然运动；制作基础肢体动画，还原人物行走、姿态动作，让静态模型具备可动画的表演能力。',
     cover: '/skeleton-tools-cover.png',
-    video: { poster: '/skeleton-tools-cover.png', src: '/skeleton-tools-showreel.mp4' },
+    video: { poster: '/skeleton-tools-cover.png', src: '/ancient-skeleton-showreel.mp4' },
   },
   {
     id: 'p05',
