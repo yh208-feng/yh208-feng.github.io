@@ -1,18 +1,22 @@
-﻿# Deployment repo: only track built static files
-.github
-# Dev source & deps (NOT deployed)
-src/
-node_modules/
-public/
-dist/
-delivery/
-tools/
-package.json
-package-lock.json
-vite.config.js
-.oxlintrc.json
-__local-preview-server.*
-README.md
-# System
-Thumbs.db
+﻿# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
 .DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
