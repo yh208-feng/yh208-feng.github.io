@@ -1,0 +1,14 @@
+cos:
+  base:
+    secretid: AKID06LTaf0dQyXFqJbjpObicJoY77GqMgv
+    secretkey: "791kL172IQEbwDPju9JLC783zrgVNB"
+    sessiontoken: ""
+    protocol: https
+    servicedomain: ""
+    mode: ""
+    cvmrolename: ""
+    closeautoswitchhost: "false"
+    disableencryption: "false"
+    disableautofetchbuckettype: "false"
+    proxy: ""
+  buckets: []

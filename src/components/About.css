@@ -1,0 +1,1200 @@
+/* About 组件样式（中文化 + 内部滚动容器 + 悬浮换色按钮增强） */
+
+.about {
+  position: relative;
+  background: var(--bg);
+  height: 100vh;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.about__scroller {
+  position: absolute;
+  inset: 0;
+  padding-top: 88px;
+}
+
+.about__inner {
+  padding-bottom: 96px;
+}
+
+/* ============================================================
+   个人档案：01 标题往下偏移，避免被顶部固定导航栏遮挡
+   顶部留出足够的余量，让整个 01 区块在常规视口内第一眼可见。
+   ============================================================ */
+.about__scroller {
+  padding-top: 140px;
+}
+.about__profile-head {
+  margin-top: 40px;
+  margin-bottom: 36px;
+}
+
+/* 01 个人档案主卡：
+   左 = 人物图（缩小 + 靠左），右 = 姓名色块 + 分隔线 + 两列资料
+   对齐用户提供的参考图格式。 */
+.about__profile-card {
+  display: grid;
+  grid-template-columns: 240px 1fr;
+  gap: 48px;
+  align-items: start;
+  justify-items: start; /* 图片与内容均靠左 */
+  padding: 20px 0 24px;
+}
+
+/* 左侧人物图：缩小并靠左 */
+.about__profile-card-media {
+  justify-self: start;
+  width: 100%;
+}
+.about__avatar--slim {
+  width: 100%;
+  max-width: 240px;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  box-shadow: 0 18px 40px rgba(7, 15, 31, 0.18);
+  overflow: hidden;          /* 防止证件照超出圆角 */
+}
+/* 证件照在卡片里按比例裁切，面部居中靠上，不拉伸变形 */
+.about__avatar--slim img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top 8% center;
+}
+
+/* 右侧资料区：向左靠齐 + 给右侧 01/02/03 侧边导航留出 120px 安全宽度，
+   防止教育经历 / 在校经历 / 两列资料等被侧边页码遮挡。 */
+.about__profile-card-main {
+  width: 100%;
+  max-width: calc(100% - 120px); /* 给 side-pager 留出安全区 */
+  margin-right: auto;            /* 整体靠左对齐，不会贴到右边 */
+  padding-top: 6px;
+  padding-right: 0;
+  box-sizing: border-box;
+}
+
+/* 姓名 + 绿色色块（参考图样式） */
+.about__profile-name {
+  position: relative;
+  display: inline-block;
+}
+.about__profile-name-block {
+  position: absolute;
+  left: 82px;
+  top: 6px;
+  width: 112px;
+  height: 92px;
+  background: #10b981; /* 翡翠绿，贴近参考图 */
+  border-radius: 4px;
+  z-index: 0;
+}
+.about__profile-name-text {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: 'Noto Serif SC', 'Songti SC', 'Source Han Serif SC', 'SimSun', serif;
+  font-weight: 800;
+  font-size: 76px;
+  line-height: 1.02;
+  letter-spacing: 0.02em;
+  color: #0a1426;
+}
+.about__profile-role {
+  margin-top: 16px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+}
+
+/* 分隔横线（贯穿名色块下方） */
+.about__profile-divider {
+  position: relative;
+  height: 2px;
+  margin: 26px 0 28px;
+  background: #0a1426;
+  border-radius: 2px;
+  overflow: visible;
+}
+.about__profile-divider::before {
+  /* 让绿色色块像"跨过"分隔线一样，与参考图一致 */
+  content: '';
+  position: absolute;
+  left: 82px;
+  top: -46px;
+  width: 112px;
+  height: 92px;
+  background: #10b981;
+  z-index: -1;
+  border-radius: 4px;
+}
+
+/* 两列资料字段 */
+.about__profile-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 56px;
+}
+.about__profile-facts-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+}
+.about__profile-fact {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+}
+.about__profile-fact dt {
+  flex: 0 0 auto;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: #3a4763;
+}
+.about__profile-fact dd {
+  margin: 0;
+  font-family: 'Inter', 'Noto Sans SC', 'Source Han Sans CN', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.01em;
+  color: #0a1426;
+  word-break: break-all;
+}
+
+/* ============================================================
+   01 末尾：教育经历 + 在校经历（外层占满版心，内层背景板和 02 工具栈一样宽）
+   ============================================================ */
+.about__edu-section {
+  /* 外层：和 .about__tools-section 结构一致，占满版心宽度 */
+  margin-top: 40px;
+  margin-bottom: 0;
+  width: 100%;
+}
+
+/* ===== 自我介绍模块：放在教育经历下方、工具栈上方 ===== */
+.about__bio-section {
+  margin-top: 40px;
+  margin-bottom: 0;
+  width: 100%;
+}
+.about__bio-section-inner {
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 40px 48px 48px;
+  background:
+    linear-gradient(180deg, rgba(214, 228, 255, 0.42) 0%, rgba(190, 220, 255, 0.18) 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+.about__bio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+  width: 100%;
+}
+@media (max-width: 900px) {
+  .about__bio-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.about__bio-block {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.about__bio-subtitle {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 0.005em;
+  color: #0b1a3a;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.about__bio-subtitle::before {
+  content: '';
+  width: 3px;
+  height: 18px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1f6feb 0%, #06b6d4 100%);
+}
+.about__bio-body {
+  margin: 0;
+  font-family: 'Inter', 'Noto Sans SC', 'Source Han Sans CN', sans-serif;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #263557;
+  letter-spacing: 0.004em;
+  white-space: pre-wrap;
+}
+
+.about__edu-section-inner {
+  /* 内层背景板：和 .about__tools-section-inner 完全一致的 padding / 圆角 / 边框 / 宽度拉伸 */
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 40px 48px 48px;
+  background:
+    linear-gradient(180deg, rgba(214, 228, 255, 0.42) 0%, rgba(190, 220, 255, 0.18) 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* 教育经历 / 在校经历 两个子卡片：纯白底 + 微阴影，嵌套在大背景板内部 */
+.about__profile-edu-block {
+  border-radius: 16px;
+  padding: 20px 24px 22px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(88, 132, 223, 0.24);
+  box-shadow: 0 8px 20px rgba(31, 111, 235, 0.06);
+  width: 100%;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.about__profile-edu-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  background: linear-gradient(135deg, #1f6feb 0%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+.about__profile-edu-title::before {
+  content: '';
+  width: 4px;
+  height: 20px;
+  border-radius: 4px;
+  background: linear-gradient(180deg, #1f6feb 0%, #06b6d4 100%);
+  -webkit-text-fill-color: initial;
+}
+
+.about__profile-edu-item {
+  border-left: 2px solid rgba(31, 111, 235, 0.45);
+  padding: 4px 0 4px 16px;
+}
+.about__profile-edu-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 6px;
+  flex-wrap: nowrap;       /* 强制不换行：学校名 + 日期同一行左右对立 */
+  width: 100%;
+}
+.about__profile-edu-head h5 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: #0b1a3a;
+  letter-spacing: 0.005em;
+}
+.about__profile-edu-period {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: #3b5b9e;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(88, 132, 223, 0.3);
+  white-space: nowrap;
+}
+.about__profile-edu-major {
+  font-family: 'Inter', 'Noto Sans SC', 'Source Han Sans CN', sans-serif;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #27385c;
+}
+
+.about__profile-edu-awards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.about__profile-edu-awards li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-family: 'Inter', 'Noto Sans SC', 'Source Han Sans CN', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: #18294d;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.7);
+  border-radius: 12px;
+  border: 1px solid rgba(88, 132, 223, 0.22);
+}
+.about__profile-edu-dot {
+  margin-top: 9px;
+  flex: 0 0 auto;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #1f6feb 0%, #06b6d4 100%);
+  box-shadow: 0 0 0 4px rgba(31, 111, 235, 0.14);
+}
+
+.about__grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.85fr) 1.4fr;
+  gap: 80px;
+  align-items: start;
+}
+
+/* ---------- 头像 ---------- */
+.about__avatar-wrap {
+  position: sticky;
+  top: 110px;
+}
+
+.about__avatar {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-lg);
+}
+
+.about__avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 1.2s var(--ease);
+}
+.about__avatar:hover img { transform: scale(1.04); }
+
+.about__corner {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: var(--accent-2);
+  border-style: solid;
+  border-width: 0;
+}
+.about__corner--tl { top: 14px; left: 14px; border-top-width: 2px; border-left-width: 2px; }
+.about__corner--tr { top: 14px; right: 14px; border-top-width: 2px; border-right-width: 2px; }
+.about__corner--bl { bottom: 14px; left: 14px; border-bottom-width: 2px; border-left-width: 2px; }
+.about__corner--br { bottom: 14px; right: 14px; border-bottom-width: 2px; border-right-width: 2px; }
+
+.about__avatar-tag {
+  position: absolute;
+  top: 14px;
+  right: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(7, 15, 31, 0.55);
+  backdrop-filter: blur(8px);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  color: #fff;
+}
+.about__avatar-dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent-2);
+  box-shadow: 0 0 8px var(--accent-2);
+}
+
+.about__avatar-name {
+  margin-top: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.about__avatar-name strong {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 22px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.about__avatar-name em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* ---------- 正文 ---------- */
+.about__title {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 3.2vw, 44px);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 36px;
+  max-width: 760px;
+}
+.about__title-accent { color: var(--accent); }
+
+.about__bio {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 680px;
+  margin-bottom: 48px;
+}
+.about__bio p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+}
+
+/* ---------- 联系方式 ---------- */
+.about__contact {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--line-strong);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  margin-bottom: 40px;
+}
+
+.about__contact-item {
+  background: var(--surface);
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: all 0.35s var(--ease);
+}
+
+.about__contact-k {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.about__contact-v {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+a.about__contact-item:hover {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 40px rgba(31, 111, 235, 0.35);
+}
+a.about__contact-item:hover .about__contact-k,
+a.about__contact-item:hover .about__contact-v { color: #fff; }
+
+/* ---------- 数据 ---------- */
+.about__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 36px;
+}
+
+.about__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  transition: all 0.4s var(--ease);
+}
+.about__stat:hover {
+  background: var(--accent-soft);
+  transform: translateY(-2px);
+}
+
+.about__stat-num {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(38px, 4vw, 56px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  background: linear-gradient(135deg, var(--ink) 0%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.about__stat:hover .about__stat-num {
+  background: linear-gradient(135deg, var(--accent) 0%, var(--accent-deep) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.about__stat-label {
+  font-size: 13px;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+}
+
+/* ---------- 按钮组 · 悬浮换色增强版 ---------- */
+.about__actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.btn--primary {
+  background: linear-gradient(135deg, var(--ink) 0%, #152442 100%);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.06);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease),
+    border-color 0.4s var(--ease);
+}
+.btn--primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--accent-deep) 0%, var(--accent) 60%, var(--accent-2) 100%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.btn--primary > * { position: relative; z-index: 1; }
+.btn--primary:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent-2);
+  box-shadow: 0 18px 50px rgba(31, 111, 235, 0.45);
+  color: #fff;
+}
+.btn--primary:hover::before { opacity: 1; }
+.btn--primary span {
+  transition: transform 0.35s var(--ease);
+  display: inline-block;
+}
+.btn--primary:hover span { transform: translateX(6px); }
+
+.btn--ghost {
+  border: 1px solid var(--line-strong);
+  background: var(--surface);
+  color: var(--ink);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease),
+    box-shadow 0.4s var(--ease), color 0.35s var(--ease);
+}
+.btn--ghost::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, #152442 0%, var(--ink) 100%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.btn--ghost > * { position: relative; z-index: 1; }
+.btn--ghost:hover {
+  transform: translateY(-3px);
+  border-color: var(--ink);
+  color: #fff;
+  box-shadow: 0 14px 40px rgba(11, 26, 48, 0.3);
+}
+.btn--ghost:hover::before { opacity: 1; }
+
+/* ============================================================
+   简历底部：核心能力模块（骨骼绑定）
+   ============================================================ */
+.about__skills {
+  margin-top: 120px;
+}
+
+.about__skills-title {
+  margin: 28px 0 48px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(26px, 2.6vw, 38px);
+  line-height: 1.35;
+  color: var(--ink);
+  max-width: 860px;
+}
+.about__skills-title span {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.about__skills-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+/* 简化能力卡 */
+.resume-skill {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 32px 28px 28px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.5s var(--ease), box-shadow 0.5s var(--ease),
+    border-color 0.4s var(--ease), background 0.5s var(--ease);
+}
+
+.resume-skill::before {
+  /* 悬浮换色：浅 → 蓝青渐变底色 */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(160deg, rgba(31, 111, 235, 0.06) 0%, rgba(34, 211, 238, 0.05) 100%);
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+  pointer-events: none;
+}
+.resume-skill::after {
+  /* 顶部渐变亮边 */
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  transform: scaleX(0.2);
+  transform-origin: left center;
+  opacity: 0;
+  transition: transform 0.7s var(--ease), opacity 0.5s var(--ease);
+}
+.resume-skill:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 22px 60px rgba(31, 111, 235, 0.18);
+  border-color: rgba(31, 111, 235, 0.32);
+  background: #ffffff;
+}
+.resume-skill:hover::before { opacity: 1; }
+.resume-skill:hover::after { transform: scaleX(1); opacity: 1; }
+
+.resume-skill__head {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding-bottom: 20px;
+  margin-bottom: 18px;
+  border-bottom: 1px dashed var(--line);
+}
+
+.resume-skill__icon {
+  width: 48px; height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  color: var(--accent);
+  background: linear-gradient(135deg, rgba(31, 111, 235, 0.08), rgba(34, 211, 238, 0.12));
+  border: 1px solid rgba(31, 111, 235, 0.18);
+  transition: all 0.4s var(--ease);
+}
+.resume-skill:hover .resume-skill__icon {
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent-deep), var(--accent-2));
+  border-color: transparent;
+  transform: translateY(-1px);
+}
+
+.resume-skill__titles {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.resume-skill__titles h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 18px;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+}
+.resume-skill__titles span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.resume-skill__metric {
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  transition: all 0.4s var(--ease);
+}
+.resume-skill:hover .resume-skill__metric {
+  background: linear-gradient(135deg, var(--accent-deep), var(--accent-2));
+  color: #fff;
+}
+
+.resume-skill__summary {
+  margin: 0 0 18px;
+  font-size: 14px;
+  line-height: 1.8;
+  color: var(--ink-soft);
+  position: relative;
+  z-index: 1;
+}
+
+.resume-skill__points {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+  z-index: 1;
+}
+.resume-skill__points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink-soft);
+  font-family: 'Inter', 'Noto Sans SC', 'Source Han Sans CN', system-ui, sans-serif;
+}
+.resume-skill__dot {
+  flex-shrink: 0;
+  margin-top: 6px;
+  width: 6px; height: 6px;
+  border-radius: 2px;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  box-shadow: 0 0 0 3px rgba(31, 111, 235, 0.08);
+}
+
+/* ============================================================
+   简历收尾：联系方式 + 社交 + 工具栈
+   ============================================================ */
+.about__contact-end {
+  margin-top: 120px;
+  margin-bottom: 40px;
+  padding: 56px 48px;
+  background:
+    radial-gradient(1200px 400px at 0% 0%, rgba(31, 111, 235, 0.10), transparent 60%),
+    radial-gradient(1000px 380px at 100% 100%, rgba(34, 211, 238, 0.10), transparent 60%),
+    linear-gradient(180deg, #0a1a36 0%, #0c1d40 100%);
+  border: 1px solid rgba(31, 111, 235, 0.28);
+  border-radius: calc(var(--radius) + 4px);
+  color: #e8f0ff;
+  box-shadow: 0 30px 80px rgba(7, 15, 31, 0.35);
+}
+
+.about__contact-end h4 {
+  margin: 18px 0 8px;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(28px, 3vw, 42px);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.about__contact-end-sub {
+  margin: 0 0 40px;
+  font-size: 15px;
+  color: rgba(200, 220, 255, 0.78);
+}
+
+.about__contact-end-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 40px;
+}
+
+.about__contact-end-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px;
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.45s var(--ease), background 0.45s var(--ease),
+    border-color 0.45s var(--ease);
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+.about__contact-end-card::before {
+  /* 悬浮换色：深色 → 蓝青渐变 */
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(31, 111, 235, 0.32) 0%, rgba(34, 211, 238, 0.22) 100%);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+  z-index: -1;
+}
+.about__contact-end-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(34, 211, 238, 0.45);
+  background: rgba(255, 255, 255, 0.06);
+}
+.about__contact-end-card:hover::before { opacity: 1; }
+.about__contact-end-k {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(190, 215, 255, 0.7);
+}
+.about__contact-end-card strong {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 17px;
+  color: #ffffff;
+  word-break: break-word;
+}
+
+.about__contact-end-cols {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 48px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about__contact-end-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(190, 215, 255, 0.75);
+  margin-bottom: 18px;
+}
+
+.about__socials {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+.about__socials a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.4s var(--ease);
+  position: relative;
+  overflow: hidden;
+}
+.about__socials a::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(31, 111, 235, 0.45), rgba(34, 211, 238, 0.28));
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.about__socials a:hover {
+  transform: translateY(-2px);
+  border-color: rgba(34, 211, 238, 0.45);
+}
+.about__socials a:hover::before { opacity: 1; }
+.about__socials a > * { position: relative; }
+.about__socials b {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 14px;
+  color: #ffffff;
+}
+.about__socials em {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: rgba(190, 215, 255, 0.8);
+}
+
+.about__tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.about__tools span {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: #e6efff;
+  transition: all 0.4s var(--ease);
+}
+.about__tools span:hover {
+  transform: translateY(-2px);
+  color: #fff;
+  background: linear-gradient(135deg, rgba(31, 111, 235, 0.55), rgba(34, 211, 238, 0.38));
+  border-color: rgba(34, 211, 238, 0.5);
+}
+
+.about__contact-end-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 40px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  color: rgba(190, 215, 255, 0.68);
+}
+.about__contact-end-bottom em {
+  font-style: normal;
+  opacity: 0.85;
+}
+
+/* 03 核心能力末尾的浅色版版权信息（放在 .about__skills 内部） */
+.about__contact-end-bottom--alt {
+  margin-top: 60px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+.about__contact-end-bottom--alt em {
+  opacity: 0.85;
+}
+
+/* 顺序调整后：联系方式(现改为 02 工具栈)在上方、核心能力在下方，间距微调 */
+.about__tools-section {
+  margin-top: 88px;
+  margin-bottom: 0;
+}
+.about__tools-section-inner {
+  padding: 40px 48px 48px;
+  background:
+    linear-gradient(180deg, rgba(214, 228, 255, 0.42) 0%, rgba(190, 220, 255, 0.18) 100%);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+}
+.about__tools--large {
+  margin-top: 28px;
+}
+/* 工具栈：字体改为更明显的纯黑色，对比度突出 */
+.about__tools--large > span {
+  padding: 10px 18px;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: #0a0f1e;               /* 近纯黑，确保白色背景下文字强烈可见 */
+  font-weight: 700;              /* 加粗 */
+  background: #ffffff;           /* 纯白底 */
+  border: 1.5px solid #0a0f1e;   /* 明确的黑色边框 */
+  box-shadow: 0 4px 10px rgba(10, 15, 30, 0.14);
+  text-shadow: 0 0 0 #0a0f1e;    /* 强制渲染纯黑字形，避免抗锯齿发灰 */
+}
+.about__tools--large > span:hover {
+  transform: translateY(-2px);
+  color: #0a0f1e;                /* 悬浮仍然保持黑色文字 */
+  background: #f0f6ff;
+  border-color: #1f6feb;
+  box-shadow: 0 8px 20px rgba(31, 111, 235, 0.24);
+}
+.about__skills {
+  margin-top: 80px;
+}
+
+@media (max-width: 1100px) {
+  .about__grid { grid-template-columns: 1fr; gap: 40px; }
+  .about__avatar-wrap { position: static; max-width: 420px; }
+  .about__contact { grid-template-columns: 1fr; }
+  .about__stats { grid-template-columns: repeat(2, 1fr); }
+  .about__skills-grid { grid-template-columns: 1fr; }
+  .about__contact-end { padding: 40px 28px; }
+  .about__contact-end-row { grid-template-columns: 1fr; }
+  .about__contact-end-cols { grid-template-columns: 1fr; gap: 32px; }
+  .about__socials { grid-template-columns: 1fr; }
+}
+
+/* ============================================================
+   手机端（竖屏 ≤768px）专版补丁：不影响桌面端
+   覆盖个人档案、教育、自我介绍、工具栈、技能卡、联系卡
+   ============================================================ */
+@media (max-width: 768px) {
+  /* 01 顶部安全区 + 内部垂直滚动更宽松 */
+  .about__scroller { padding-top: 88px; }
+  .about__profile-head { margin-top: 24px; margin-bottom: 20px; }
+  .about__inner { padding-bottom: 72px; }
+
+  /* 01 个人档案主卡：左图右文 → 上图下文 1 列 */
+  .about__profile-card {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 12px 0 16px;
+  }
+  .about__profile-card-media { max-width: 220px; }
+  .about__avatar--slim { max-width: 220px; }
+
+  /* 右侧资料区：移除给 side-pager 的 120px 预留，手机上完全占满 */
+  .about__profile-card-main { max-width: 100%; padding-top: 0; }
+
+  /* 姓名：76px → 明显缩小，且绿色色块跟随移动避免错位 */
+  .about__profile-name-text {
+    font-size: clamp(44px, 11vw, 60px);
+  }
+  .about__profile-name-block {
+    left: 50%;
+    top: 4px;
+    width: 78px;
+    height: 64px;
+    transform: translateX(10px);
+  }
+  .about__profile-divider::before {
+    left: 50%;
+    top: -34px;
+    width: 78px;
+    height: 64px;
+    transform: translateX(10px);
+  }
+
+  /* 两列资料字段：改为 1 列，一行一条，视觉更舒展 */
+  .about__profile-facts {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .about__profile-fact dt { font-size: 14px; }
+  .about__profile-fact dd { font-size: 16px; }
+
+  /* 自我介绍：内边距缩小 + 单列网格（与 900px 断点一致，提前生效） */
+  .about__bio-section-inner { padding: 24px 20px 28px; }
+  .about__bio-grid { grid-template-columns: 1fr; gap: 18px; }
+  .about__bio-body { font-size: 14px; line-height: 1.75; }
+
+  /* 教育经历卡：内边距缩小 + 学校名/日期允许换行 */
+  .about__edu-section { margin-top: 24px; }
+  .about__edu-section-inner { padding: 24px 20px 28px; gap: 16px; }
+  .about__profile-edu-block { padding: 16px 18px 18px; }
+  .about__profile-edu-title { font-size: 18px; }
+  .about__profile-edu-head {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .about__profile-edu-head h5 { font-size: 16px; line-height: 1.4; }
+  .about__profile-edu-period { font-size: 12px; padding: 3px 8px; }
+  .about__profile-edu-major { font-size: 14px; }
+  .about__profile-edu-awards li { font-size: 14px; padding: 8px 12px; }
+
+  /* 02 工具栈：大字号缩小 + 内边距变小 + 允许换行 */
+  .about__tools-section { margin-top: 56px; }
+  .about__tools-section-inner { padding: 24px 20px 28px; }
+  .about__tools--large { gap: 8px; }
+  .about__tools--large > span {
+    padding: 8px 14px;
+    font-size: 13px;
+    letter-spacing: 0.02em;
+  }
+
+  /* 03 核心能力：技能卡 3 列 → 1 列，卡片 padding 缩小 */
+  .about__skills { margin-top: 56px; }
+  .about__skills-title { font-size: clamp(22px, 6vw, 30px); margin-bottom: 28px; }
+  .about__skills-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .resume-skill { padding: 24px 20px 22px; }
+  .resume-skill__icon { width: 40px; height: 40px; }
+  .resume-skill__titles h4 { font-size: 16px; }
+  .resume-skill__titles span { font-size: 9px; letter-spacing: 0.14em; }
+  .resume-skill__metric { font-size: 10px; padding: 4px 8px; }
+  .resume-skill__summary { font-size: 13px; line-height: 1.7; }
+  .resume-skill__points li { font-size: 13px; line-height: 1.55; }
+
+  /* 联系方式中部卡：3 列 → 1 列，padding 缩小 */
+  .about__contact {
+    grid-template-columns: 1fr;
+    margin-bottom: 28px;
+  }
+  .about__contact-item { padding: 18px 20px; }
+  .about__contact-v { font-size: 14px; }
+  .about__stats {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 22px 0;
+    margin-bottom: 28px;
+  }
+  .about__stat-num { font-size: clamp(30px, 8vw, 42px); }
+  .about__stat-label { font-size: 12px; }
+  .about__actions { gap: 12px; }
+  .btn { padding: 14px 20px; font-size: 12px; }
+
+  /* 简历收尾：深色联系卡 3 列 → 1 列，社交 2 列保留但 gap 缩小 */
+  .about__contact-end { margin-top: 64px; padding: 28px 20px 32px; }
+  .about__contact-end h4 { font-size: clamp(22px, 6vw, 30px); }
+  .about__contact-end-sub { font-size: 14px; margin-bottom: 24px; }
+  .about__contact-end-row { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; }
+  .about__contact-end-card { padding: 18px 18px; }
+  .about__contact-end-card strong { font-size: 15px; }
+  .about__contact-end-cols { grid-template-columns: 1fr; gap: 24px; padding-top: 24px; }
+  .about__socials { gap: 8px; }
+  .about__socials a { padding: 12px 14px; }
+  .about__tools { gap: 8px; }
+  .about__tools span {
+    padding: 7px 12px;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+  .about__contact-end-bottom {
+    margin-top: 28px;
+    padding-top: 20px;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    justify-content: flex-start;
+  }
+  .about__contact-end-bottom--alt { margin-top: 40px; }
+}
