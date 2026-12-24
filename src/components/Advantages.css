@@ -263,3 +263,28 @@
   .advantages__grid { grid-template-columns: repeat(2, 1fr); }
   .advantages__cta-inner { grid-template-columns: 1fr; padding: 32px; }
 }
+
+/* ============================================================
+   响应式：移动端（≤768px）优势网格单列 + CTA 收窄
+   ============================================================ */
+@media (max-width: 768px) {
+  .advantages__scroller { padding-top: 88px; }
+  .advantages__inner { padding-bottom: 80px; }
+  .advantages__head { margin: 20px 0 36px; gap: 16px; }
+  .advantages__title { font-size: clamp(26px, 7vw, 38px); }
+  .advantages__desc { font-size: 14px; line-height: 1.7; }
+
+  .advantages__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .advantage { padding: 24px 22px 22px; }
+  .advantage__icon { width: 52px; height: 52px; margin-bottom: 18px; }
+  .advantage__title { font-size: 19px; }
+  .advantage__desc { font-size: 13px; line-height: 1.65; }
+  .advantage__list li { font-size: 12.5px; }
+
+  .advantages__cta-inner { padding: 24px 22px; gap: 20px; }
+  .advantages__cta-title { font-size: clamp(20px, 5vw, 28px); }
+}

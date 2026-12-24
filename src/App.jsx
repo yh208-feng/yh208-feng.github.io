@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, usePresence } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import About from './components/About';
@@ -31,9 +31,8 @@ function SegmentProgress({ index }) {
 }
 
 /* 单个页面段的包装：自带入场方向(左/右) */
-function SlideWrapper({ children, active, direction, index }) {
-  // 容器始终渲染当前页，未激活的段隐藏（保持单个以避免性能问题）
-  if (!active) return null;
+function SlideWrapper({ children, direction, index }) {
+  const [isPresent, safeToRemove] = usePresence();
   return (
     <motion.div
       className="page-slide"
@@ -41,7 +40,9 @@ function SlideWrapper({ children, active, direction, index }) {
       initial={{ x: direction > 0 ? '100%' : '-100%', opacity: 0 }}
       animate={{ x: 0, opacity: 1 }}
       exit={{ x: direction > 0 ? '-100%' : '100%', opacity: 0 }}
-      transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+      style={{ pointerEvents: isPresent ? 'auto' : 'none' }}
+      onAnimationComplete={() => { if (!isPresent) safeToRemove(); }}
     >
       {children}
     </motion.div>
@@ -90,7 +91,7 @@ export default function App() {
       <SegmentProgress index={activeIndex} />
       <Navbar />
       <main className="page-track" ref={trackRef}>
-        <AnimatePresence initial={false} mode="wait" custom={direction}>
+        <AnimatePresence initial={false} custom={direction}>
           {pages
             .map((p, i) => [p, i])
             .filter(([, i]) => i === activeIndex)
@@ -99,7 +100,6 @@ export default function App() {
                 key={p.id}
                 index={activeIndex}
                 direction={direction}
-                active={i === activeIndex}
               >
                 {p.comp}
               </SlideWrapper>
@@ -129,7 +129,7 @@ export default function App() {
         key={activeIndex}
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.35 }}
+        transition={{ delay: 0.2, duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       >
         <span className="bottom-seg__num">
           {String(activeIndex + 1).padStart(2, '0')} / {String(sections.length).padStart(2, '0')}

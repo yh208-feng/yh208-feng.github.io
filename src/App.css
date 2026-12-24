@@ -29,6 +29,9 @@ html, body {
   width: 100%;
   height: 100%;
   overflow: hidden;
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 /* 段内允许纵向滚动 — 当内容超出一屏时使用（About/Projects/Advantages 段开启） */

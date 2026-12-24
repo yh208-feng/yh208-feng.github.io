@@ -757,3 +757,85 @@
   .project--flip.project--large .project__media { order: unset; }
   .project--flip.project--large .project__info { order: unset; }
 }
+
+/* ============================================================
+   响应式：作品网格列数阶梯缩减（桌面 6 列保持不变）
+   平板 4 列 → 中屏 3 列 → 手机 2 列 → 小屏 1 列
+   ============================================================ */
+@media (max-width: 1200px) {
+  .projects__grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .projects__grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .projects__intro { gap: 24px; }
+  .projects__title { font-size: clamp(28px, 5vw, 44px); }
+}
+
+@media (max-width: 600px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .projects__scroller { padding-top: 96px; }
+  .projects__inner { padding-top: 24px; }
+  .projects__desc { font-size: 14px; line-height: 1.7; }
+  .project__info { padding: 14px 14px 14px; gap: 8px; }
+  .project__name { font-size: clamp(14px, 3.5vw, 16px); }
+  .project__tag { font-size: 9px; padding: 3px 8px; }
+}
+
+@media (max-width: 420px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+/* ============================================================
+   响应式：视频弹窗在小屏下的适配
+   - 左右边距收窄
+   - 缩略图条列数缩减
+   - 介绍栏 max-height 限制避免撑太高
+   ============================================================ */
+@media (max-width: 780px) {
+  .projects__video-wrap {
+    top: 96px;
+    width: calc(100% - 24px);
+  }
+  .projects__video-pop {
+    padding: 10px 10px 12px;
+    gap: 10px;
+    border-radius: 14px;
+  }
+  .projects__video-pop-head { padding: 2px 4px 0; }
+  .projects__video-title { font-size: clamp(16px, 4vw, 20px); }
+  .projects__video-close { width: 32px; height: 32px; font-size: 14px; }
+  .projects__video-info {
+    flex: 0 0 auto;
+    width: 100%;
+    max-height: 220px;
+    padding: 14px 16px;
+    gap: 10px;
+  }
+  .projects__video-info-k { font-size: 10px; }
+  .projects__video-info-v { font-size: 13px; }
+  .projects__video-info-summary { font-size: 12px; line-height: 1.65; }
+  .projects__video-thumbs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .projects__video-hints { display: none; }
+}
+
+@media (max-width: 420px) {
+  .projects__video-thumbs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}

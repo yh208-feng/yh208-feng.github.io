@@ -407,3 +407,38 @@
   .footer__bottom { grid-template-columns: 1fr; }
   .footer__copy { align-items: flex-start; }
 }
+
+/* ============================================================
+   响应式：移动端（≤768px）Footer 联系卡单列 + 标题/间距收窄
+   ============================================================ */
+@media (max-width: 768px) {
+  .footer__inner {
+    padding-top: 88px;
+    padding-bottom: 32px;
+    gap: 32px;
+  }
+  .footer__head { gap: 20px; }
+  .footer__eyebrow { font-size: 10px; letter-spacing: 0.18em; }
+  .footer__title { font-size: clamp(40px, 12vw, 72px); }
+  .footer__desc { font-size: 14px; line-height: 1.7; }
+
+  .footer__actions { gap: 12px; }
+  .footer__cta, .btn--outline-footer {
+    padding: 14px 20px;
+    font-size: 14px;
+  }
+  .footer__cta span { font-size: 10px; padding: 6px 10px; }
+
+  .footer__contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer__card { padding: 18px 20px; }
+  .footer__card-v { font-size: 15px; }
+
+  .footer__bottom {
+    gap: 18px;
+    padding-top: 22px;
+  }
+  .footer__sitemap { font-size: 12px; gap: 10px; }
+  .footer__copy { font-size: 11px; }
+}
