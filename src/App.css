@@ -97,9 +97,19 @@ html, body {
   flex-direction: column;
   gap: 20px;
   align-items: center;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
+}
+
+/* 作品详情面板展开时，隐藏页面级悬浮导航，避免遮挡视频、信息卡和关闭区。 */
+body.projects-panel-open .side-pager,
+body.projects-panel-open .bottom-seg {
+  opacity: 0 !important;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .side-pager__item {
+  position: relative;
   /* 圆形按钮 */
   width: 44px;
   height: 44px;
@@ -118,6 +128,14 @@ html, body {
               border-color 0.35s var(--ease),
               box-shadow 0.35s var(--ease);
   opacity: 0.75;
+}
+
+/* 扩大触屏热区，但不改变现有圆形视觉尺寸 */
+.side-pager__item::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+  border-radius: 50%;
 }
 
 .side-pager__num {
@@ -182,6 +200,7 @@ body:has(.page-slide .hero.active-dark) .side-pager__num {}
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid var(--line);
   border-radius: 999px;
+  transition: opacity 0.25s ease, visibility 0.25s ease;
 }
 
 .bottom-seg__num {
@@ -250,4 +269,12 @@ body:has(.page-slide .hero.active-dark) .side-pager__num {}
 
   /* 段进度条：手机上更细 */
   .segment-progress__item { height: 2px; }
+}
+
+/* 平板和手机上顶部导航已能完成三段跳转；右侧页码器会压住作品卡和简历内容，
+   在空间充足的桌面端保留。作品面板打开时则由 body.projects-panel-open 统一隐藏。 */
+@media (max-width: 1100px) {
+  .side-pager {
+    display: none;
+  }
 }

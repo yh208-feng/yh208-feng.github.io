@@ -214,6 +214,12 @@
   transform: rotate(90deg) scale(1.06);
   box-shadow: 0 6px 20px rgba(31, 111, 235, 0.4);
 }
+
+/* 手机端顶部工具条：桌面端隐藏，在 ≤780px 媒体查询中显示 */
+.projects__video-mobilebar {
+  display: none;
+}
+
 /* stage 相对容器：左文字介绍 + 右视频框 + 左右切换箭头悬浮 */
 .projects__video-pop-stage {
   position: relative;
@@ -779,22 +785,46 @@
 }
 
 @media (max-width: 600px) {
+  .projects__intro {
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .projects__desc {
+    margin-bottom: 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .projects__live-hint {
+    margin-top: 0;
+  }
   .projects__grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 14px;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+  .projects__grid--lower {
+    margin-top: 24px;
   }
   .projects__scroller { padding-top: 96px; }
   .projects__inner { padding-top: 24px; }
-  .projects__desc { font-size: 14px; line-height: 1.7; }
-  .project__info { padding: 14px 14px 14px; gap: 8px; }
+  .project__info { padding: 12px 12px 14px; gap: 8px; }
   .project__name { font-size: clamp(14px, 3.5vw, 16px); }
   .project__tag { font-size: 9px; padding: 3px 8px; }
 }
 
 @media (max-width: 420px) {
   .projects__grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+}
+
+@media (max-width: 360px) {
+  .projects__title {
+    font-size: 25px;
+  }
+  .projects__live-hint {
+    font-size: 13px;
   }
 }
 
@@ -806,36 +836,130 @@
    ============================================================ */
 @media (max-width: 780px) {
   .projects__video-wrap {
-    top: 96px;
+    top: 88px;
     width: calc(100% - 24px);
   }
+
+  /* 手机端把面板改成固定结构的网格：顶部关闭条 → 横滑缩略图 → 标题 → 视频 → 切换 → 介绍。
+     stage / right-col 用 display:contents 让内部按钮直接参与网格排序。 */
   .projects__video-pop {
-    padding: 10px 10px 12px;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "mbar mbar"
+      "thumbs thumbs"
+      "head head"
+      "video video"
+      "prev next"
+      "info info";
+    gap: 12px 10px;
+    max-height: calc(100dvh - 104px);
+    padding: 10px;
     border-radius: 14px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
   }
-  .projects__video-pop-head { padding: 2px 4px 0; }
+  .projects__video-mobilebar {
+    grid-area: mbar;
+    position: sticky;
+    top: -10px;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin: -10px -10px 0;
+    padding: 10px 12px;
+    background: rgba(244, 248, 255, 0.97);
+    border-bottom: 1px solid rgba(31, 111, 235, 0.16);
+    border-radius: 14px 14px 0 0;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+  .projects__video-mobilebar-count {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-deep);
+    letter-spacing: 0.04em;
+  }
+  .projects__video-close--mobile {
+    width: auto;
+    height: 44px;
+    min-width: 44px;
+    padding: 0 14px;
+    gap: 8px;
+    border-radius: 999px;
+    font-size: 13px;
+  }
+  .projects__video-pop-stage,
+  .projects__video-right-col {
+    display: contents;
+  }
+  .projects__video-thumbs {
+    grid-area: thumbs;
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding: 2px 2px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .projects__video-thumbs::-webkit-scrollbar {
+    display: none;
+  }
+  .projects__video-thumbs-item {
+    flex: 0 0 108px;
+    width: 108px;
+    scroll-snap-align: start;
+  }
+  .projects__video-pop-head {
+    grid-area: head;
+    padding: 0 2px;
+  }
+  /* 顶部工具条已显示序号，隐藏标题区重复的“正在播放 · x / 12”胶囊 */
+  .projects__video-pop-head .projects__video-k {
+    display: none;
+  }
   .projects__video-title { font-size: clamp(16px, 4vw, 20px); }
-  .projects__video-close { width: 32px; height: 32px; font-size: 14px; }
+  .projects__video-pop-box {
+    grid-area: video;
+    min-width: 0;
+  }
+  .projects__video-nav--prev {
+    grid-area: prev;
+    justify-self: start;
+  }
+  .projects__video-nav--next {
+    grid-area: next;
+    justify-self: end;
+  }
+  .projects__video-nav {
+    width: 44px;
+    height: 44px;
+  }
   .projects__video-info {
-    flex: 0 0 auto;
-    width: 100%;
-    max-height: 220px;
+    grid-area: info;
+    width: auto;
+    max-height: none;
+    overflow: visible;
     padding: 14px 16px;
     gap: 10px;
   }
   .projects__video-info-k { font-size: 10px; }
   .projects__video-info-v { font-size: 13px; }
   .projects__video-info-summary { font-size: 12px; line-height: 1.65; }
-  .projects__video-thumbs {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
+  .projects__video-right-col > .projects__video-close {
+    display: none;
   }
   .projects__video-hints { display: none; }
 }
 
 @media (max-width: 420px) {
-  .projects__video-thumbs {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+  .projects__video-thumbs-item {
+    flex-basis: 96px;
+    width: 96px;
   }
 }

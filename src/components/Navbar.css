@@ -245,9 +245,11 @@
     align-items: center;
   }
 
-  /* 品牌缩小，仅保留 mark + 中文名，英文名 em 允许隐藏 */
+  /* 品牌缩小，仅保留 mark + 中文名，英文名 em 允许隐藏；
+     最小高度接近触屏建议，避免品牌链接过矮。 */
   .nav__inner .nav__brand {
     grid-column: 1;
+    min-height: 40px;
   }
   .nav__brand-mark { font-size: 18px; }
   .nav__brand-name { font-size: 12px; }
@@ -268,20 +270,48 @@
   .nav__links::-webkit-scrollbar { display: none; }
 
   .nav__link {
-    padding: 6px 10px;
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: center;
+    min-height: 40px;
+    padding: 7px 11px;
     min-width: 0;
+    white-space: nowrap;
+  }
+  .nav__link-en,
+  .nav__link-zh {
+    white-space: nowrap;
   }
   .nav__link-en {
-    font-size: 8px;
+    font-size: 9px;
     letter-spacing: 0.12em;
   }
   .nav__link-zh {
-    font-size: 11px;
+    font-size: 12px;
     margin-top: 1px;
   }
 
   /* 导航项最多显示 3 个的简化版：如仍溢出则隐藏英文仅留中文 */
   .nav__cta {
     display: none;
+  }
+}
+
+/* 窄屏手机（320–360px）：保留品牌图形标，让出横向空间给三个导航项，避免中文逐字换行。 */
+@media (max-width: 360px) {
+  .nav__inner {
+    gap: 8px;
+  }
+  .nav__brand {
+    gap: 0;
+  }
+  .nav__brand-name {
+    display: none;
+  }
+  .nav__links {
+    gap: 2px;
+  }
+  .nav__link {
+    padding: 7px 9px;
   }
 }

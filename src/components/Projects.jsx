@@ -43,6 +43,12 @@ export default function Projects() {
     }
   }, [activeProject]);
 
+  // 作品面板展开时隐藏 App 层的页码器与底部段落标，避免浮动元素遮挡面板。
+  useEffect(() => {
+    document.body.classList.toggle('projects-panel-open', Boolean(activeProject));
+    return () => document.body.classList.remove('projects-panel-open');
+  }, [activeProject]);
+
   // 视频弹层打开时的全局键盘快捷键：
   //  · 空格：播放/暂停当前视频（并阻止页面滚动）
   //  · ← / →：切换上一个/下一个作品
@@ -160,6 +166,24 @@ export default function Projects() {
             transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="projects__video-pop">
+              {/* 手机端专用 sticky 工具条：关闭按钮始终在面板顶部，避免滚动到视频末尾才能关闭 */}
+              {activeProject && (
+                <div className="projects__video-mobilebar">
+                  <span className="projects__video-mobilebar-count">
+                    作品 {activeIndex + 1} / {projects.length}
+                  </span>
+                  <button
+                    type="button"
+                    className="projects__video-close projects__video-close--mobile"
+                    onClick={() => setActiveProject(null)}
+                    aria-label="关闭作品详情面板"
+                  >
+                    <span>关闭</span>
+                    <span aria-hidden="true">✕</span>
+                  </button>
+                </div>
+              )}
+
               {/* 顶部：mini 缩略图条：点击任一小图直接切到对应作品（不关闭视频，直接在弹层里切） */}
               <div className="projects__video-thumbs" role="tablist" aria-label="作品切换缩略图列表">
                 {projects.map((p, i) => (

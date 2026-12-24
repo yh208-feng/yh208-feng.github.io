@@ -133,7 +133,7 @@
 /* 两列资料字段 */
 .about__profile-facts {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px 56px;
 }
 .about__profile-facts-col {
@@ -147,6 +147,7 @@
   display: flex;
   align-items: baseline;
   gap: 4px;
+  min-width: 0;
   margin: 0;
   padding: 0;
 }
@@ -159,12 +160,14 @@
   color: #3a4763;
 }
 .about__profile-fact dd {
+  min-width: 0;
   margin: 0;
   font-family: 'Inter', 'Noto Sans SC', 'Source Han Sans CN', sans-serif;
   font-size: 18px;
   letter-spacing: 0.01em;
   color: #0a1426;
-  word-break: break-all;
+  word-break: normal;
+  overflow-wrap: anywhere;
 }
 
 /* ============================================================
@@ -1059,6 +1062,31 @@ a.about__contact-item:hover .about__contact-v { color: #fff; }
   .about__contact-end-row { grid-template-columns: 1fr; }
   .about__contact-end-cols { grid-template-columns: 1fr; gap: 32px; }
   .about__socials { grid-template-columns: 1fr; }
+
+  /* 平板：收窄证件照与字段间距，解除桌面端给右侧页码器预留的宽度限制；
+     ≤900px 再改为上下结构，避免 820px 等竖屏宽度下联系信息拥挤。 */
+  .about__profile-card {
+    grid-template-columns: 220px minmax(0, 1fr);
+    gap: 36px;
+  }
+  .about__profile-card-main {
+    max-width: 100%;
+  }
+  .about__profile-facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 32px;
+  }
+}
+
+@media (max-width: 900px) {
+  .about__profile-card {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .about__profile-card-media,
+  .about__avatar--slim {
+    max-width: 220px;
+  }
 }
 
 /* ============================================================
